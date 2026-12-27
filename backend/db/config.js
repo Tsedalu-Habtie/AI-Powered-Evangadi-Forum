@@ -9,6 +9,8 @@ export const db = mysql.createPool({
   password: process.env.DB_PASS || '',
   database: process.env.DB_NAME || 'evangadi_forum',
   port: process.env.DB_PORT,
+  // Safe over Railway's encrypted private network; do not use with a public database host.
+  allowPublicKeyRetrieval: true,
 });
 
 const ensureParams = params => {
