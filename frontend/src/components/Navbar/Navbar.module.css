@@ -55,8 +55,6 @@
 
 .navbar__search-icon {
   position: absolute;
-  top: 0;
-  bottom: 0;
   top: 50%;
   transform: translateY(-50%);
   left: 0.75rem;
@@ -208,4 +206,85 @@
 .navbar__logout:focus {
   outline: none;
   box-shadow: var(--shadow-focus);
+}
+
+/* =========================================
+   RESPONSIVE NAVBAR
+   ========================================= */
+
+/* Tablet and smaller screens */
+
+/* Tablet and smaller screens */
+@media screen and (max-width: 900px) {
+  /* Lines 218–227: Main navbar */
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: auto;
+  }
+
+  /* Lines 228–234: Title container */
+  .navbar__titleBlock {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* Lines 235–240: Page title */
+  .navbar__pageTitle {
+    font-size: 18px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  /* Lines 241–244: Hide duplicate profile */
+  .navbar__actions {
+    display: none;
+  }
+
+  /* Lines 245–253: Search container */
+  .navbar__search {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  /* Lines 254–258: Search input */
+  .navbar__search-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Mobile screens */
+@media screen and (max-width: 480px) {
+  /* Mobile navbar spacing */
+  .navbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  /* Mobile title */
+  .navbar__pageTitle {
+    font-size: 17px;
+  }
+
+  /* Mobile search field */
+  .navbar__search-input {
+    min-height: 42px;
+    font-size: 13px;
+    padding-left: 38px;
+    padding-right: 65px;
+  }
+
+  /* Mobile semantic search button */
+  .navbar__semantic-button {
+    padding: 6px;
+  }
 }
